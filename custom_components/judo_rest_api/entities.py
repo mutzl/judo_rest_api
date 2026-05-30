@@ -162,6 +162,11 @@ class MyEntity(Entity):
 
         attrs["address_read"] = self._rest_item.address_read
 
+        # Add any extra attributes decoded from the REST value (e.g. the
+        # individual days/hours/minutes components of the operating time)
+        if self._rest_item.attributes:
+            attrs.update(self._rest_item.attributes)
+
         return attrs
 
 

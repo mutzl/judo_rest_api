@@ -141,14 +141,8 @@
             "service_contact": {
                 "name": "Service contact"
             },
-            "operating_days": {
-                "name": "Operating days"
-            },
-            "operating_minutes": {
-                "name": "Operating minutes"
-            },
-            "operating_hours": {
-                "name": "Operating hours"
+            "operating_time": {
+                "name": "Operating time"
             },
             "install_date": {
                 "name": "Date of commissioning"

@@ -134,19 +134,11 @@ PARAMS_DAYS: dict = {
     "icon": "mdi:timelapse"
 }
 
-PARAMS_MINUTES: dict = {
-    "step": 1,
-    "preciosion": 0,
-    "unit": UnitOfTime.MINUTES,
-    "stateclass": SensorStateClass.MEASUREMENT,
-    "icon": "mdi:timelapse"
-}
-
-PARAMS_HOURS: dict = {
-    "step": 1,
-    "preciosion": 0,
+PARAMS_RUNTIME: dict = {
+    "precision": 1,
     "unit": UnitOfTime.HOURS,
-    "stateclass": SensorStateClass.MEASUREMENT,
+    "stateclass": SensorStateClass.TOTAL_INCREASING,
+    "deviceclass": SensorDeviceClass.DURATION,
     "icon": "mdi:timelapse"
 }
 
@@ -234,9 +226,7 @@ REST_SYS_ITEMS: list[RestItem] = [
     RestItem( address_read="2900", read_bytes = 4, read_index=0, mformat=FORMATS.NUMBER, mtype=TYPES.SENSOR, device=DEVICES.SYS, params=PARAMS_QBM_W, translation_key="water_treated"),
 
     RestItem( address_read="5800", read_bytes = 16, read_index=0, mformat=FORMATS.TEXT, mtype=TYPES.SENSOR, device=DEVICES.SYS, params=PARAMS_CONTACT, translation_key="service_contact", entity_category=EntityCategory.DIAGNOSTIC),
-    RestItem( address_read="2500", read_bytes = 1, read_index=0, mformat=FORMATS.NUMBER, mtype=TYPES.SENSOR, device=DEVICES.SYS, params=PARAMS_MINUTES, translation_key="operating_minutes", entity_category=EntityCategory.DIAGNOSTIC),
-    RestItem( address_read="2500", read_bytes = 1, read_index=1, mformat=FORMATS.NUMBER, mtype=TYPES.SENSOR, device=DEVICES.SYS, params=PARAMS_HOURS, translation_key="operating_hours", entity_category=EntityCategory.DIAGNOSTIC),
-    RestItem( address_read="2500", read_bytes = 2, read_index=2, mformat=FORMATS.NUMBER, mtype=TYPES.SENSOR, device=DEVICES.SYS, params=PARAMS_DAYS, translation_key="operating_days", entity_category=EntityCategory.DIAGNOSTIC),
+    RestItem( address_read="2500", read_bytes = 4, read_index=0, mformat=FORMATS.RUNTIME, mtype=TYPES.SENSOR, device=DEVICES.SYS, params=PARAMS_RUNTIME, translation_key="operating_time", entity_category=EntityCategory.DIAGNOSTIC),
     RestItem( address_read="0E00", read_bytes = 4, read_index=0, mformat=FORMATS.TIMESTAMP, mtype=TYPES.SENSOR, device=DEVICES.SYS,params=PARAMS_INFO, translation_key="install_date", entity_category=EntityCategory.DIAGNOSTIC),
 
     RestItem(address_write="3C00", write_bytes = 0, write_index=0, mformat=FORMATS.BUTTON, mtype=TYPES.BUTTON, device=DEVICES.SYS, params=PARAMS_CLOSE, translation_key="leakage_protection_close"),

@@ -219,6 +219,19 @@ class RestObject:
                 return None
             case FORMATS.NUMBER:
                 return float(int(little_endian, 16) / self._divider)
+            case FORMATS.RUNTIME:
+                # Register holds the total operating time split into
+                # [minutes:1B][hours:1B][days:2B little-endian]. Expose the
+                # components as attributes and the total runtime in hours.
+                minutes = int(big_endian[0:2], 16)
+                hours = int(big_endian[2:4], 16)
+                days = int(bytes.fromhex(big_endian[4:8])[::-1].hex(), 16)
+                self._rest_item.attributes = {
+                    "days": days,
+                    "hours": hours,
+                    "minutes": minutes,
+                }
+                return float(days * 24 + hours + minutes / 60)
             case FORMATS.SW_VERSION:
                 major = str(int(little_endian[0:2], 16))
                 minor = str(int(little_endian[2:4], 16)).zfill(2)

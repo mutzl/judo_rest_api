@@ -80,6 +80,7 @@ class RestItem:
         self._params = params
         self._state = None
         self._raw_value = None
+        self._attributes = {}
 
     @property
     def params(self) -> dict:
@@ -134,6 +135,16 @@ class RestItem:
     def raw_value(self, val):
         """Set the raw value from REST API."""
         self._raw_value = val
+
+    @property
+    def attributes(self) -> dict:
+        """Return additional state attributes decoded from the REST value."""
+        return self._attributes
+
+    @attributes.setter
+    def attributes(self, val: dict):
+        """Set additional state attributes decoded from the REST value."""
+        self._attributes = val
 
     @property
     def translation_key(self) -> str:

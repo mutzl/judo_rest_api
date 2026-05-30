@@ -51,6 +51,7 @@ class FormatConstants:
     BUTTON = "Button"
     TIMESTAMP = "Timestamp"
     SW_VERSION = "SW_Version"
+    RUNTIME = "Runtime"
 
 
 FORMATS = FormatConstants()
